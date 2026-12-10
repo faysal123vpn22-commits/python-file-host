@@ -11,14 +11,14 @@ import java.util.*;
 
 public class Main extends Activity {
     private static final int PICK_FILE = 1;
-    private ListView listView;
-    private ArrayAdapter<String> adapter;
+    private LinearLayout listContainer;
     private List<String> files = new ArrayList<>();
     private File dir;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        ScrollView scroll = new ScrollView(this);
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setPadding(24, 24, 24, 24);
@@ -37,12 +37,12 @@ public class Main extends Activity {
         uploadBtn.setText("رفع ملف .py");
         root.addView(uploadBtn);
 
-        listView = new ListView(this);
-        adapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, files);
-        listView.setAdapter(adapter);
-        root.addView(listView);
+        listContainer = new LinearLayout(this);
+        listContainer.setOrientation(LinearLayout.VERTICAL);
+        root.addView(listContainer);
 
-        setContentView(root);
+        scroll.addView(root);
+        setContentView(scroll);
 
         dir = new File(getFilesDir(), "uploads");
         dir.mkdirs();
@@ -52,23 +52,6 @@ public class Main extends Activity {
             Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
             intent.setType("*/*");
             startActivityForResult(intent, PICK_FILE);
-        });
-
-        listView.setOnItemClickListener((parent, view, position, id) -> {
-            String name = files.get(position);
-            File f = new File(dir, name);
-            Intent share = new Intent(Intent.ACTION_SEND);
-            share.setType("text/x-python");
-            share.putExtra(Intent.EXTRA_STREAM, Uri.fromFile(f));
-            startActivity(Intent.createChooser(share, "مشاركة"));
-        });
-
-        listView.setOnItemLongClickListener((parent, view, position, id) -> {
-            String name = files.get(position);
-            new File(dir, name).delete();
-            Toast.makeText(this, "تم حذف: " + name, Toast.LENGTH_SHORT).show();
-            refresh();
-            return true;
         });
     }
 
@@ -125,9 +108,41 @@ public class Main extends Activity {
 
     private void refresh() {
         files.clear();
+        listContainer.removeAllViews();
         File[] list = dir.listFiles();
         if (list != null) for (File f : list) if (f.isFile()) files.add(f.getName());
         Collections.sort(files);
-        adapter.notifyDataSetChanged();
+        for (String name : files) {
+            LinearLayout row = new LinearLayout(this);
+            row.setOrientation(LinearLayout.HORIZONTAL);
+            row.setPadding(0, 8, 0, 8);
+
+            TextView tv = new TextView(this);
+            tv.setText(name);
+            tv.setLayoutParams(new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+            row.addView(tv);
+
+            Button shareBtn = new Button(this);
+            shareBtn.setText("مشاركة");
+            shareBtn.setOnClickListener(v -> {
+                File f = new File(dir, name);
+                Intent share = new Intent(Intent.ACTION_SEND);
+                share.setType("text/x-python");
+                share.putExtra(Intent.EXTRA_STREAM, Uri.fromFile(f));
+                startActivity(Intent.createChooser(share, "مشاركة"));
+            });
+            row.addView(shareBtn);
+
+            Button delBtn = new Button(this);
+            delBtn.setText("حذف");
+            delBtn.setOnClickListener(v -> {
+                new File(dir, name).delete();
+                Toast.makeText(this, "تم حذف: " + name, Toast.LENGTH_SHORT).show();
+                refresh();
+            });
+            row.addView(delBtn);
+
+            listContainer.addView(row);
+        }
     }
 }
