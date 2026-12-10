@@ -22,24 +22,46 @@ public class Main extends Activity {
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setPadding(24, 24, 24, 24);
+        root.setBackgroundColor(0xFF0F2027);
 
         TextView title = new TextView(this);
-        title.setText("استضافة ملفات Python");
-        title.setTextSize(22);
+        title.setText("🐍 استضافة ملفات Python");
+        title.setTextSize(24);
+        title.setTextColor(0xFFFFFFFF);
+        title.setPadding(0,0,0,4);
         root.addView(title);
 
         TextView sub = new TextView(this);
-        sub.setText("فقط ملفات .py — حد أقصى 10MB");
+        sub.setText("رفع · تحميل · تشغيل · تثبيت مكاتب تلقائي");
         sub.setTextSize(12);
+        sub.setTextColor(0x99FFFFFF);
+        sub.setPadding(0,0,0,16);
         root.addView(sub);
 
         Button uploadBtn = new Button(this);
-        uploadBtn.setText("رفع ملف .py");
+        uploadBtn.setText("⬆ رفع ملف .py");
+        uploadBtn.setBackgroundColor(0xFF306998);
+        uploadBtn.setTextColor(0xFFFFFFFF);
         root.addView(uploadBtn);
+
+        TextView hdr = new TextView(this);
+        hdr.setText("الملفات المستضافة");
+        hdr.setTextSize(16);
+        hdr.setTextColor(0xFFFFFFFF);
+        hdr.setPadding(0,16,0,8);
+        root.addView(hdr);
 
         listContainer = new LinearLayout(this);
         listContainer.setOrientation(LinearLayout.VERTICAL);
         root.addView(listContainer);
+
+        TextView footer = new TextView(this);
+        footer.setText("تطوير: فيصل سعيدي · Python File Host v2.0");
+        footer.setTextSize(12);
+        footer.setTextColor(0x66FFFFFF);
+        footer.setPadding(0,24,0,0);
+        footer.setGravity(android.view.Gravity.CENTER);
+        root.addView(footer);
 
         scroll.addView(root);
         setContentView(scroll);
@@ -115,10 +137,12 @@ public class Main extends Activity {
         for (String name : files) {
             LinearLayout row = new LinearLayout(this);
             row.setOrientation(LinearLayout.HORIZONTAL);
-            row.setPadding(0, 8, 0, 8);
+            row.setPadding(8,8,8,8);
+            row.setBackgroundColor(0x22FFFFFF);
 
             TextView tv = new TextView(this);
-            tv.setText(name);
+            tv.setText("📄 " + name);
+            tv.setTextColor(0xFFFFFFFF);
             tv.setLayoutParams(new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
             row.addView(tv);
 
