@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.filehost.app">
+    package="com.calc.app">
     <uses-permission android:name="android.permission.INTERNET"/>
-    <application android:label="استضافة ملفات Python"
+    <application android:label="آلة حاسبة"
         android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
         android:hardwareAccelerated="true"
         android:allowBackup="false">
