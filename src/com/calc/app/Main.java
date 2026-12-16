@@ -3,7 +3,6 @@ package com.calc.app;
 import android.app.Activity;
 import android.os.Bundle;
 import android.view.Gravity;
-import android.view.View;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -42,13 +41,16 @@ public class Main extends Activity {
 
         LinearLayout grid = new LinearLayout(this);
         grid.setOrientation(LinearLayout.VERTICAL);
-        grid.setWeight(1f);
-        root.addView(grid);
+        LinearLayout.LayoutParams gridLp = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f);
+        grid.addView(new View(this), gridLp);
+        root.addView(grid, gridLp);
 
         for (int r = 0; r < 5; r++) {
             LinearLayout row = new LinearLayout(this);
             row.setOrientation(LinearLayout.HORIZONTAL);
-            row.setWeight(1f);
+            LinearLayout.LayoutParams rowLp = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f);
             for (int c = 0; c < 4; c++) {
                 String label = keys[r * 4 + c];
                 Button btn = new Button(this);
@@ -62,7 +64,7 @@ public class Main extends Activity {
                 btn.setOnClickListener(v -> press(key));
                 row.addView(btn);
             }
-            grid.addView(row);
+            grid.addView(row, rowLp);
         }
 
         TextView footer = new TextView(this);
